@@ -76,7 +76,7 @@ export default function Footer() {
             <div className="mt-6 space-y-2.5 text-sm text-white">
               <p className="flex items-start gap-2.5 leading-relaxed">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-300" />
-                Trueline Research, Building No. 7/232-26, Devi Towers, Kalipatti Privu Road, Vaikuntham,
+                Trueline Research, Building No. 7/232-26, Devi Towers, Kalipatti Pirivu Road, Vaikuntham,
                 Sankari, Salem, Tamil Nadu - 637103
               </p>
               <a href={`mailto:${CONTACT_INFO.email}`} className="flex items-center gap-2.5 hover:text-white">

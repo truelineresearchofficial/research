@@ -516,7 +516,7 @@ export const OFFICES = [
   {
     city: 'Editorial office — Salem (HQ)',
     detail:
-      'Building No. 7/232-26, Devi Towers, Kalipatti Privu Road, Vaikuntham, Sankari, Salem, Tamil Nadu - 637103',
+      'Building No. 7/232-26, Devi Towers, Kalipatti Pirivu Road, Vaikuntham, Sankari, Salem, Tamil Nadu - 637103',
   },
   {
     city: 'Branch Office — Salem',
@@ -526,7 +526,7 @@ export const OFFICES = [
   {
     city: 'Branch Office — Ernakulam',
     detail:
-      'Building No: 37/882, Opp. Municipal Town Hall, Thirunilath Housing Colony, South Kalamassery, Ernakulam – 682039, Kerala, India (Landmark: Cake Hut Shop)',
+      'Building No: 37/882, Opp. Municipal Town Hall, Thirunithura Housing Colony, South Kalamassery, Ernakulam – 682039, Kerala, India (Landmark: Cake Hut Shop)',
   },
   { city: 'Partnerships desk', detail: 'Institutional & industry partnerships' },
 ]

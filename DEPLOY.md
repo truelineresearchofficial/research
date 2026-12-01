@@ -4,6 +4,15 @@ Target: **contabo-damu** (45.136.17.109, Ubuntu 24.04, Nginx + Docker).
 Domain: **truelineresearch.yazhl.dpdns.org**. Ports (loopback): api `8100`,
 frontend `8110`, postgres `5447`. Install path: `/var/www/tools/trueline-research`.
 
+> **Domain note (2026-12-01):** production has since moved to
+> **truelineresearch.in** (confirmed live, serving this repo) without this
+> doc being updated — the steps below (written for the original
+> `yazhl.dpdns.org` host) are kept as the historical first-time setup record.
+> Whoever next touches the server Nginx config should also apply §11, which
+> is **not yet applied**: `truelineresearch.in` and `www.truelineresearch.in`
+> currently both serve the site directly instead of `www` redirecting to the
+> canonical apex host.
+
 > Publisher repo is identical with: domain `truelinepublishers.yazhl.dpdns.org`,
 > ports `8101 / 8111 / 5446`, path `/var/www/tools/trueline-publisher`, image
 > `trueline-publisher-api`, backups `/var/backups/trueline-publisher`.
@@ -191,3 +200,40 @@ Also verify: deep-link refresh (`/about`) → 200; invalid email → inline erro
 
 Record ports `8100/8110/5447`, the new vhost, and the backup path in
 `.claude/deployment-knowledge/server-profiles/contabo-damu.md`.
+
+## 11. Canonical domain — www → apex redirect (NOT YET APPLIED)
+
+The app now treats `https://truelineresearch.in` (apex, no `www`) as the one
+canonical host — `index.html`, `HeadManager.tsx`'s `SITE_URL`, `sitemap.xml`,
+and `robots.txt` all declare it. But as of this writing, the production vhost
+has **no redirect between the apex and `www` hosts** — both
+`truelineresearch.in` and `www.truelineresearch.in` return `200` directly,
+which lets Google crawl and index them as separate, competing URLs. This has
+to be fixed on the server itself (this repo has no access to the live
+Nginx vhost); add a redirect server block for the `www` host, e.g.:
+
+```nginx
+server {
+    listen 443 ssl http2;
+    server_name www.truelineresearch.in;
+
+    ssl_certificate     /etc/letsencrypt/live/truelineresearch.in/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/truelineresearch.in/privkey.pem;
+
+    return 301 https://truelineresearch.in$request_uri;
+}
+```
+
+(Adjust the cert paths to whatever `certbot` actually issued for the current
+`truelineresearch.in` vhost — confirm with `certbot certificates` on the
+server, since §7 above predates the domain's move off `yazhl.dpdns.org` and
+no longer reflects the real cert name.) Also ensure the plain-HTTP vhost for
+`www.truelineresearch.in` redirects to `https://truelineresearch.in` rather
+than to `https://www.truelineresearch.in`, so HTTP visitors land on the
+canonical host in one hop.
+
+After applying, verify:
+
+```bash
+curl -sI https://www.truelineresearch.in/ | head -5   # expect: 301 -> https://truelineresearch.in/
+```

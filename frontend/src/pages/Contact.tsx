@@ -7,6 +7,8 @@ import { Container, Reveal, Eyebrow } from '../lib/ui'
 import { CONTACT_FORMS, OFFICE_LOCATIONS } from '../lib/content'
 import { Molecule } from '../components/Marks'
 import { submitForm, SubmitError, APPS_SCRIPT_URL } from '../lib/submit'
+import JsonLd from '../components/JsonLd'
+import { localBusinessSchema } from '../lib/schema'
 
 // Map the internal form ids to the formType values the Apps Script expects.
 const FORM_TYPE: Record<string, string> = {
@@ -87,6 +89,9 @@ export default function Contact() {
 
   return (
     <section className="relative overflow-hidden bg-canvas pt-[120px]">
+      {localBusinessSchema().map((office) => (
+        <JsonLd key={office['@id']} data={office} />
+      ))}
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" />
       <div className="pointer-events-none absolute -right-20 top-24 hidden w-[460px] opacity-50 sm:block">
         <Molecule className="h-full w-full animate-float" />

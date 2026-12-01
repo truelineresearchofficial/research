@@ -5,30 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <title>Trueline Research — Turning multidisciplinary research into real-world impact</title>
+    <!-- Pre-hydration fallback head. This is a client-rendered SPA (no SSR), so
+         non-JS clients — social-preview bots (WhatsApp/Facebook/Twitter link
+         unfurling), and the first paint before React mounts — only ever see
+         these tags, for every URL, regardless of route. HeadManager (App.tsx)
+         overwrites them per-route for everyone who runs JS, which covers
+         Google's indexing (it renders JS) but not those non-JS previews —
+         kept in sync with the real homepage copy in lib/seo.ts so it's at
+         least accurate, not stale. -->
+    <title>Trueline Research — Research, Innovation & Product Development</title>
     <meta
       name="description"
-      content="Trueline Research enables scholars, builds Centers of Excellence inside colleges, and partners with GCC and Gulf institutions — turning a 100+ college network into life-sciences talent, data, and IP."
+      content="Trueline Research enables scholars, builds Centers of Excellence in colleges, and partners with institutions across India — turning research into talent and IP."
     />
     <meta name="theme-color" content="#0A1A26" />
-    <!-- Canonical homepage. Google must index this exact URL — never /home. -->
-    <link rel="canonical" href="https://www.truelineresearch.in/" />
-    <meta property="og:title" content="Trueline Research — Enabling life-sciences research" />
+    <!-- Canonical homepage. Google must index this exact URL — never /home or the www host. -->
+    <link rel="canonical" href="https://truelineresearch.in/" />
+    <meta property="og:title" content="Trueline Research — Research, Innovation & Product Development" />
     <meta
       property="og:description"
-      content="From scholar to lab to industry. Research enablement, Centers of Excellence, and institutional partnerships for life sciences."
+      content="Trueline Research enables scholars, builds Centers of Excellence in colleges, and partners with institutions across India — turning research into talent and IP."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.truelineresearch.in/" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:url" content="https://truelineresearch.in/" />
     <meta property="og:site_name" content="Trueline Research" />
-    <meta property="og:image" content="https://www.truelineresearch.in/images/dna-helix.jpg" />
+    <meta property="og:image" content="https://truelineresearch.in/images/dna-helix.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Trueline Research — Enabling life-sciences research" />
+    <meta name="twitter:title" content="Trueline Research — Research, Innovation & Product Development" />
     <meta
       name="twitter:description"
-      content="From scholar to lab to industry. Research enablement, Centers of Excellence, and institutional partnerships for life sciences."
+      content="Trueline Research enables scholars, builds Centers of Excellence in colleges, and partners with institutions across India — turning research into talent and IP."
     />
-    <meta name="twitter:image" content="https://www.truelineresearch.in/images/dna-helix.jpg" />
+    <meta name="twitter:image" content="https://truelineresearch.in/images/dna-helix.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

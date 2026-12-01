@@ -66,7 +66,10 @@ the DB and code**, runs `git pull && docker compose build && alembic upgrade hea
 && up -d`. See `DEPLOY.md` for first-time server setup (PAT, secrets, Nginx vhost,
 certbot). No container registry — images build on the host.
 
-- Live at `https://truelineresearch.yazhl.dpdns.org`
+- Live at `https://truelineresearch.in` (canonical apex host — see
+  `DEPLOY.md` §11 for the `www`→apex redirect still pending on the server;
+  the domain moved off the original `truelineresearch.yazhl.dpdns.org` host
+  used during first-time setup)
 - Ports (loopback): api `8100`, frontend `8110`, postgres `5447`
 - Per-deploy backups: `/var/backups/trueline-research/` (last 10)
 
